@@ -1,0 +1,49 @@
+{%  extends 'base.html' %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+<section class="news-block">
+            <div class="container-fluid">
+        <div class="news-block__content">
+            <h3 class="mb-10">{{ post.title }}</h3>
+            <p class="mb-15">{{ post.created_at|date:"d.m.y" }}</p>
+            <img src="{{ post.image_url }}" alt="" class="rounded-full-img">
+        <p class="mb-15">{{ post.description }}</p>
+<a href="#">#{{ post.category.name }}</a>
+        </div>
+        <div class="news-block__adv">
+            <h3>Реклама</h3>
+           <div class="news-adv__card">
+    {% for adv in advs %}
+        <img src="{{ adv.image_url }}" alt="{{ adv.name }}" class="news-adv__img">
+    {% empty %}
+        <p>No advertising yet</p>
+    {% endfor %}
+</div>
+        </div>
+    </div>
+</section>
+
+<section class="news-block">
+    <div class="container-fluid">
+        <div class="news-block__content">
+            <h3>Ұсынылған жаңалықтар</h3>
+            {% for post in recommended_posts %}
+            <div class="news-block__card">
+                <img src="{{ post.image_url }}" alt="{{ post.title }}" class="news-block__img">
+                <div class="news-block__info">
+                    <h3>{{ post.title|truncatewords:7 }}</h3>
+                    <span>{{ post.created_at|date:'d.m.y' }}</span>
+                    <a href="{% url 'news_by_category' post.category.pk %}">#{{ post.category.name }}</a>
+                    <p>{{ post.description|truncatewords:20 }}</p>
+                    <a href="{% url 'read_news_page' post.pk %}">Оқу</a>
+                </div>
+            </div>
+            {% empty %}
+            <p>Ұсынылған жаңалықтар жоқ</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

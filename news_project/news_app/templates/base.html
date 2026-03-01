@@ -1,0 +1,181 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 5px;
+        }
+        
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            padding-top: 60px;
+        }
+        
+        .mobile-menu.active {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .mobile-menu-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+        }
+        
+        .mobile-menu nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        
+        .mobile-menu nav a {
+            color: white;
+            padding: 15px 20px;
+            border-bottom: 1px solid #333;
+            font-size: 16px;
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-toggle {
+                display: block;
+            }
+            
+            .primary-header nav:first-of-type {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="primary-header">
+            <div class="container">
+                <nav>
+                    <a href="{% url 'home_page' %}">Home</a>
+                    <a href="#">About</a>
+                    <a href="#">FAQ</a>
+                    <a href="#">Contact us</a>
+                </nav>
+                <nav>
+                    <a href="#">
+                        <img src="{% static './img/Frame.svg' %}" alt="">
+                    </a>
+                    <a href="#">
+                        <img src="{% static './img/Frame (6).svg' %}" alt="">
+                    </a>
+                    <a href="#">
+                        <img src="{% static './img/Frame (2).svg' %}" alt="">
+                    </a>
+                </nav>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">☰</button>
+            </div>
+        </div>
+        <div class="container">
+            <div class="secondary-header">
+                <div class="container-fluid">
+                    <a href="{% url 'admin:index' %}">
+                        <img src="{% static './img/Frame (5).svg' %}" alt="">
+                        <span>Login</span>
+                    </a>
+                    <a href="#" class="logo">
+                        <img src="{% static './img/QAZNEWS.svg' %}" alt="">
+                    </a>
+                    <a href="#">
+                        <img src="{% static './img/Frame (3).svg' %}" alt="">
+                        <span>+7 747 424 5027</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="third-header">
+                <div class="container-fluid">
+                    <nav>
+                        <a href="{% url 'all_news_page' %}">All news</a>
+                        {% for category in categories %}
+                        <a href="{% url 'news_by_category' pk=category.pk %}">{{ category.name }}</a>
+                        {% endfor %}
+                    </nav>
+                    <a href="{% url 'search_page' %}">
+                        <img src="{% static './img/Frame (4).svg' %}" alt="">
+                        <span>Search</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mobile-menu" id="mobileMenu">
+            <button class="mobile-menu-close" id="mobileMenuClose">✕</button>
+            <nav>
+                <a href="{% url 'all_news_page' %}" onclick="closeMobileMenu()">All news</a>
+                {% for category in categories %}
+                <a href="{% url 'news_by_category' pk=category.pk %}" onclick="closeMobileMenu()">{{ category.name }}</a>
+                {% endfor %}
+                <a href="{% url 'search_page' %}" onclick="closeMobileMenu()">Search</a>
+                <a href="{% url 'admin:index' %}" onclick="closeMobileMenu()">Login</a>
+            </nav>
+        </div>
+    </header>
+    <main class="container">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <a href="#">
+                <img src="{% static './img/QAZNEWS (1).svg' %}" alt="">
+            </a>
+            <p>&copy; 2026 QAZNEWS. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuClose = document.getElementById('mobileMenuClose');
+
+        mobileMenuToggle.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+        });
+
+        mobileMenuClose.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+        });
+
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('active');
+        }
+
+        // Закрыть меню при клике вне его
+        mobileMenu.addEventListener('click', (e) => {
+            if (e.target === mobileMenu) {
+                closeMobileMenu();
+            }
+        });
+    </script>
+</body>
+</html>
